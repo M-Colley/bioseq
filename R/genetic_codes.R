@@ -19,6 +19,10 @@
 #' \strong{6}\code{.    }Ciliate Nuclear; Dasycladacean Nuclear;
 #' Hexamita Nuclear
 #'
+#' \strong{7}\code{.    }Merged with table 4
+#'
+#' \strong{8}\code{.    }Merged with table 1
+#'
 #' \strong{9}\code{.    }Echinoderm Mitochondrial; Flatworm Mitochondrial
 #'
 #' \strong{10}\code{.    }Euplotid Nuclear
@@ -79,7 +83,7 @@ NULL
 #' @return A list of genetic code tables for DNA/RNA translation.
 #'
 dic_genetic_codes <- function() {
-    list(`1` = structure(
+    codes <- list(`1` = structure(
         c(TTT = "F", TTC = "F", TTA = "L", TTG = "L",
           TCT = "S", TCC = "S", TCA = "S", TCG = "S", TAT = "Y", TAC = "Y",
           TAA = "*", TAG = "*", TGT = "C", TGC = "C", TGA = "*", TGG = "W",
@@ -171,6 +175,8 @@ dic_genetic_codes <- function() {
         Codon_start = "ATG",
         Codon_stop = "TGA",
         Full_name = "Ciliate Nuclear; Dasycladacean Nuclear; Hexamita Nuclear"),
+    `7` = NULL,
+    `8` = NULL,
     `9` = structure(
         c(TTT = "F", TTC = "F", TTA = "L", TTG = "L",
           TCT = "S", TCC = "S", TCA = "S", TCG = "S", TAT = "Y", TAC = "Y",
@@ -491,5 +497,7 @@ dic_genetic_codes <- function() {
         Codon_start = c("TTG", "CTG", "ATG", "GTG"),
         Codon_stop = "TAG",
         Full_name = "Cephalodiscidae Mitochondrial"))
-
+    codes[["7"]] <- codes[["4"]]
+    codes[["8"]] <- codes[["1"]]
+    codes
 }

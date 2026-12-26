@@ -24,6 +24,10 @@ Coelenterate Mitochondrial; Mycoplasma; Spiroplasma
 \strong{6}\code{.    }Ciliate Nuclear; Dasycladacean Nuclear;
 Hexamita Nuclear
 
+\strong{7}\code{.    }Merged with table 4
+
+\strong{8}\code{.    }Merged with table 1
+
 \strong{9}\code{.    }Echinoderm Mitochondrial; Flatworm Mitochondrial
 
 \strong{10}\code{.    }Euplotid Nuclear

@@ -51,6 +51,26 @@ test_that("Translation DNA -> AA with different codes works", {
   expect_equal(seq_translate(test, code = 5), aa("S"))
 })
 
+test_that("Genetic codes 7 and 8 are linked to tables 4 and 1", {
+  test_dna <- dna("TTATGA")
+  expect_equal(seq_translate(test_dna, code = 7), aa("LW"))
+  expect_equal(seq_translate(test_dna, code = 7), seq_translate(test_dna, code = 4))
+  expect_equal(seq_translate(test_dna, code = 7, codon_init = TRUE), aa("MW"))
+  expect_equal(seq_translate(test_dna, code = 7, codon_init = TRUE),
+               seq_translate(test_dna, code = 4, codon_init = TRUE))
+  expect_equal(seq_translate(test_dna, code = 8), aa("L*"))
+  expect_equal(seq_translate(test_dna, code = 8), seq_translate(test_dna, code = 1))
+  expect_equal(seq_translate(test_dna, code = 8, codon_init = TRUE), aa("L*"))
+  expect_equal(seq_translate(test_dna, code = 8, codon_init = TRUE),
+               seq_translate(test_dna, code = 1, codon_init = TRUE))
+
+  test_aa <- aa("W*")
+  expect_equal(seq_rev_translate(test_aa, code = 7), dna("TGRTAR"))
+  expect_equal(seq_rev_translate(test_aa, code = 7), seq_rev_translate(test_aa, code = 4))
+  expect_equal(seq_rev_translate(test_aa, code = 8), dna("TGGTRR"))
+  expect_equal(seq_rev_translate(test_aa, code = 8), seq_rev_translate(test_aa, code = 1))
+})
+
 
 test_that("Codon init in translation DNA -> AA works", {
   test <- dna("AGATTG", "TTGAGA")
